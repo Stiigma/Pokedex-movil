@@ -1,9 +1,12 @@
-import { ActivityIndicator, ScrollView, StyleSheet, Text, View } from 'react-native';
 
-import PokemonCard from '@/components/PokemonCard';
+
+/*import PokemonCard from '@/components/PokemonCard';
 import { Pokemon } from '@/interface/pokemon-i';
+import { RootStackParamList } from "@/navigation/RootStackParamList";
 import { getPokemonListDetails } from '@/servicios/pokemon.servicio';
+import { NativeStackScreenProps } from "@react-navigation/native-stack";
 import { useEffect, useState } from 'react';
+import { ActivityIndicator, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 export default function HomeScreen() {
@@ -70,34 +73,68 @@ export default function HomeScreen() {
     </SafeAreaView>
   );
 }
+*/
+
+import { Button } from '@react-navigation/elements';
+import { useNavigation } from '@react-navigation/native';
+import * as React from 'react';
+import { StyleSheet, Text, View } from 'react-native';
+
+
+
+function HomeScreen() {
+    const navigation = useNavigation<any>();
+
+  return (
+    <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' , backgroundColor: '#0000'}}>
+      <Text>Home Screen</Text>
+      <Button onPress={() => navigation.navigate('Details')}>
+        Go to Details
+      </Button>
+    </View>
+  );
+}
+
+
+
+function DetailsScreen({ route }: any) {
+  const { id, title } = route.params;
+  const navigation = useNavigation<any>();
+
+  return (
+    <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' , backgroundColor: '#0000'}}>
+      <Text>Home Screen</Text>
+      <Button onPress={() => navigation.navigate('Details')}>
+        Go to Details
+      </Button>
+    </View>
+  );
+}
 
 const styles = StyleSheet.create({
+
   container: {
-    flex: 1, 
-    backgroundColor: '#F8F9FA',
-  },
-  scrollContent: {
-    padding: 20,
-  },
-  centerContainer: {
     flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-    minHeight: 300,
+    alignItems: "center",
+    justifyContent: "center",
+    backgroundColor: "#000000",
   },
-  loadingText: {
-    marginTop: 10,
-    fontSize: 16,
-    color: '#666',
+  title: {
+    fontSize: 24,
+    fontWeight: "bold",
   },
-  errorText: {
-    fontSize: 16,
-    color: '#d32f2f',
-    textAlign: 'center',
+  button: {
+    marginTop: 20,
+    paddingVertical: 10,
+    paddingHorizontal: 20,
+    backgroundColor: "#007AFF",
+    borderRadius: 5,
   },
-  emptyText: {
+  buttonText: {
+    color: "#fff",
     fontSize: 16,
-    color: '#666',
-    textAlign: 'center',
   },
 });
+
+export { DetailsScreen, HomeScreen };
+
